@@ -101,7 +101,7 @@ function renderCards(list,lessons,trackIndex){
  if(!lessons.length){element("p","검색 결과가 없습니다.",list,"empty");return;}
  for(const l of lessons){
   const item=link("",lessonUrl(trackIndex,l.number),list,l.sourceHasTitle?"lesson-pending":"lesson-continued");
-  element("span",l.sourceHasTitle?"영상 준비 중":"연속 수업(추정) · 영상 준비 중",item,"lesson-status");
+  element("span",l.sourceHasTitle?"영상 준비 중":"연속 수업 · 영상 준비 중",item,"lesson-status");
   element("span",l.bonus?"보강 "+l.number:l.number+"차시",item,"number");
   element("strong",displayName(l),item);
   element("span",unitLabel(l),item,"unit");
