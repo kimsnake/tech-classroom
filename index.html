@@ -12,6 +12,7 @@
 <script>
 const tracks = [{"name":"2~3학년","lessons":[["1","Mr. 원 휠러"],["2","라인 워크"],["3","재미있는 공룡"],["4","슬로우 무버"],["5","핀볼 게임"],["6","봅슬레이 경기"],["7","목표물 맞추기"],["8","공 주고 받기"],["9","육상용 요트"],["10","진자운동- 체조선수"],["11","프로펠러 자동차"],["12","프리킥"],["13","스키 슬로프"],["14","(공맞히기)"],["15","스크래치 1 - X,Y 좌표"],["16","스크래치 2 - 기어의 원리"],["17","81. 방아찧는 토끼"],["18","90. 악어와 악어새"],["19","스크래치 4 - 목표물 맞추기(야구)"],["20","102. 후룸라이드"],["21","110. 회전목마2"],["22","(122. 바이올린)"],["23","131. 자동차"],["24","시계"],["25","스크래치 7 - 아날로그 시계"],["26","51. 드럼맨"],["27","55. 오르골"],["28","64. 지게차"],["29","스크래치 5- 나의 스토리 구현하기"],["30","74. 춤추는새2"],["31","81. 인력거"],["32","91. 뻐꾸기"],["33","98. 외발자전거"],["34","스크래치 6 - 바다 환경 지키기 프로젝트"],["35","92. 증기기관차"],["36","99. 헤엄치는 물고기"],["37","스크래치 8 - 연산 및 소통하기"],["38","8. 사랑은 열린문"],["39","20. 굴착기"],["40","30. 거북선"],["41","스크래치 9 - 타자 연습 게임(다수 데이터 처리)"]]},{"name":"3~4학년","lessons":[["1","Mr. 원 휠러"],["2","라인 워크"],["3","스크래치 1 - X,Y 좌표"],["4","재미있는 공룡"],["5","스크래치 2 - 기어의 원리"],["6","슬로우 무버"],["7","핀볼 게임"],["8","봅슬레이 경기"],["9","스크래치 3 - 지렛대의 원리(하늘의 별 따기)"],["10","목표물 맞추기"],["11","스크래치 4 - 목표물 맞추기(야구)"],["12","공 주고 받기"],["13","육상용 요트"],["14","진자운동- 체조선수"],["15","프로펠러 자동차"],["16","스크래치 5 - 나의 스토리 구현하기"],["17","프리킥"],["18","스키 슬로프"],["19","(공맞히기)"],["20","스크래치 6 - 바다 환경 지키기 프로젝트"],["21","81. 방아찧는 토끼"],["22","90. 악어와 악어새"],["23","102. 후룸라이드"],["24","110. 회전목마2"],["25","(122. 바이올린)"],["26","131. 자동차"],["27","시계"],["28","스크래치 7 - 아날로그 시계"],["29","51. 드럼맨"],["30","55. 오르골"],["31","64. 지게차"],["32","74. 춤추는새2"],["33","81. 인력거"],["34","91. 뻐꾸기"],["35","98. 외발자전거"],["36","스크래치 8 - 연산 및 소통하기"],["37","92. 증기기관차"],["38","99. 헤엄치는 물고기"],["39","8. 사랑은 열린문"],["40","20. 굴착기"],["41","30. 거북선"],["42","스크래치 9 - 타자 연습 게임(다수 데이터 처리)"]]}];
 const carousel = '110. 회전목마2';
+const car = '131. 자동차';
 const clips = [
   ['완성 모습', '회전목마가 움직이는 모습을 보고, 어느 부분을 움직이면 돌아갈지 이야기해 봐.'],
   ['작동 관찰', '구동부를 천천히 움직이며 움직임이 목마까지 어떻게 전달되는지 찾아봐.'],
@@ -22,6 +23,12 @@ const carouselVideos = [
   { id: 'HpggDruyGWI', short: false },
   { id: 'fvPaT1dj1VA', short: true },
   { id: 'z3z3jiNZ3zA', short: true }
+];
+
+const carVideos = [
+  { id: 'sQMc9bVXZzo', short: true },
+  { id: 'HTcFLA7FK2s', short: true },
+  { id: 'JzHe7CQ4RVE', short: false }
 ];
 
 function element(tag, content, parent = app, className = '') {
@@ -42,10 +49,10 @@ function lessonUrl(trackIndex, number) {
   return '#/' + trackIndex + '/' + number;
 }
 
-function renderCarousel() {
-  carouselVideos.forEach(({id, short}, index) => {
+function renderVideos(lessonName, videos) {
+  videos.forEach(({id, short}, index) => {
     const panel = element('section', '', app, 'panel');
-    const title = '회전목마2 영상 ' + (index + 1);
+    const title = lessonName + ' 영상 ' + (index + 1);
     element('h2', title, panel);
     const player = element('iframe', '', panel, short ? 'clip short' : 'clip');
     player.title = title;
@@ -61,6 +68,10 @@ function renderCarousel() {
     watch.rel = 'noopener noreferrer';
   });
 
+}
+
+function renderCarousel() {
+  renderVideos('회전목마2', carouselVideos);
   const activities = element('section', '', app, 'panel');
   element('h2', '실습', activities);
   const steps = element('ol', '', activities);
@@ -97,6 +108,7 @@ function render() {
   element('p', track.name + ' · ' + number + '차시', app, 'number');
   element('h1', title);
   if (title === carousel) renderCarousel();
+  else if (title === car) renderVideos('자동차', carVideos);
   else element('p', '이 수업의 영상과 활동 자료는 준비 중이에요.', app, 'panel');
 
   const nav = element('nav', '', app, 'nav');
