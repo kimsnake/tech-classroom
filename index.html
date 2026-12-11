@@ -123,7 +123,14 @@ function renderCarouselActivities() {
 
 
 function displayLessonName(title) {
-  return title.replace(/^\\(?\\d+\\.\\s*/, '').replace(/\\)$/, '');
+  let name = title;
+  if (name.startsWith('(')) name = name.slice(1);
+  if (name.endsWith(')')) name = name.slice(0, -1);
+  const separator = name.indexOf('. ');
+  if (separator > 0 && [...name.slice(0, separator)].every(char => char >= '0' && char <= '9')) {
+    name = name.slice(separator + 2);
+  }
+  return name;
 }
 function renderLessonMeta(title, parent, isDetail = false) {
   const name = displayLessonName(title);
