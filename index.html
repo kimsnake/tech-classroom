@@ -83,11 +83,17 @@ const rabbitVideos = [
   { id: 'TL-xLWbI4HM', short: true }
 ];
 
+const flumeRideVideos = [
+  { id: 'cyDiGykRaxg', short: false },
+  { id: '7vQj85rfXC4', short: false }
+];
+
 const lessonVideos = new Map([
   [carousel, carouselVideos],
   [car, carVideos],
   ['90. 악어와 악어새', alligatorVideos],
-  ['81. 방아찧는 토끼', rabbitVideos]
+  ['81. 방아찧는 토끼', rabbitVideos],
+  ['102. 후룸라이드', flumeRideVideos]
 ]);
 
 function element(tag, content, parent = app, className = '') {
