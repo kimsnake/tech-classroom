@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BQP 수업 자료</title>
+<title>BQP 수업 영상</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172836;font:1rem/1.6 system-ui,sans-serif}header{background:#132f39;color:#fff;padding:1.2rem max(1.25rem,calc((100% - 54rem)/2))}header a{color:inherit;text-decoration:none;font-weight:700}main{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.2;margin:0 0 1rem}h2{font-size:1.25rem;margin:.2rem 0}.tracks,.lessons{display:grid;gap:.65rem}.tracks{grid-template-columns:repeat(2,1fr);margin-bottom:1.4rem}.lessons{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}a,button,input{font:inherit}a:focus-visible,input:focus-visible{outline:3px solid #be5708;outline-offset:3px}.tracks a,.lessons a,.panel,.nav a{border:1px solid #cbd7dd;border-radius:14px;background:white;padding:1rem;color:inherit;text-decoration:none}.tracks a[aria-current]{background:#176052;color:white;border-color:#176052}.nav a:hover{border-color:#176052}.number{display:block;color:#486570;font-size:.85rem}.panel{margin:.8rem 0}.nav{margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap}.nav a:last-child:not(:first-child){background:#176052;color:white;border-color:#176052}video{display:block;width:100%;max-height:55vh;background:#132f39;border-radius:10px;margin-top:1rem}input{max-width:100%}.crumb{display:inline-block;margin-bottom:1.15rem;color:#176052}.featured{display:inline-block;color:#176052;font-weight:700;margin-bottom:1rem}p{margin:.35rem 0 .7rem}
 .clip{display:block;width:100%;max-width:42rem;aspect-ratio:16/9;border:0;border-radius:10px;background:#132f39;margin:1rem auto}.clip.short{max-width:20rem;aspect-ratio:9/16}.youtube-link{color:#176052}
@@ -18,7 +18,7 @@
 .lesson-difficulty .empty{color:#aebcc2}
 .lesson-detail-meta{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;margin:.2rem 0 1rem;font-size:.95rem}
 </style>
-<header><a href="#">수업 자료 / BQP</a></header>
+<header><a href="#">BQP 수업 영상</a></header>
 <main id="app"></main>
 <script>
 const tracks = [{"name":"2~3학년","lessons":[["1","Mr. 원 휠러"],["2","라인 워크"],["3","재미있는 공룡"],["4","슬로우 무버"],["5","핀볼 게임"],["6","봅슬레이 경기"],["7","목표물 맞추기"],["8","공 주고 받기"],["9","육상용 요트"],["10","진자운동- 체조선수"],["11","프로펠러 자동차"],["12","프리킥"],["13","스키 슬로프"],["14","(공맞히기)"],["15","스크래치 1 - X,Y 좌표"],["16","스크래치 2 - 기어의 원리"],["17","81. 방아찧는 토끼"],["18","90. 악어와 악어새"],["19","스크래치 4 - 목표물 맞추기(야구)"],["20","102. 후룸라이드"],["21","110. 회전목마2"],["22","(122. 바이올린)"],["23","131. 자동차"],["24","시계"],["25","스크래치 7 - 아날로그 시계"],["26","51. 드럼맨"],["27","55. 오르골"],["28","64. 지게차"],["29","스크래치 5- 나의 스토리 구현하기"],["30","74. 춤추는새2"],["31","81. 인력거"],["32","91. 뻐꾸기"],["33","98. 외발자전거"],["34","스크래치 6 - 바다 환경 지키기 프로젝트"],["35","92. 증기기관차"],["36","99. 헤엄치는 물고기"],["37","스크래치 8 - 연산 및 소통하기"],["38","8. 사랑은 열린문"],["39","20. 굴착기"],["40","30. 거북선"],["41","스크래치 9 - 타자 연습 게임(다수 데이터 처리)"]]},{"name":"3~4학년","lessons":[["1","Mr. 원 휠러"],["2","라인 워크"],["3","스크래치 1 - X,Y 좌표"],["4","재미있는 공룡"],["5","스크래치 2 - 기어의 원리"],["6","슬로우 무버"],["7","핀볼 게임"],["8","봅슬레이 경기"],["9","스크래치 3 - 지렛대의 원리(하늘의 별 따기)"],["10","목표물 맞추기"],["11","스크래치 4 - 목표물 맞추기(야구)"],["12","공 주고 받기"],["13","육상용 요트"],["14","진자운동- 체조선수"],["15","프로펠러 자동차"],["16","스크래치 5 - 나의 스토리 구현하기"],["17","프리킥"],["18","스키 슬로프"],["19","(공맞히기)"],["20","스크래치 6 - 바다 환경 지키기 프로젝트"],["21","81. 방아찧는 토끼"],["22","90. 악어와 악어새"],["23","102. 후룸라이드"],["24","110. 회전목마2"],["25","(122. 바이올린)"],["26","131. 자동차"],["27","시계"],["28","스크래치 7 - 아날로그 시계"],["29","51. 드럼맨"],["30","55. 오르골"],["31","64. 지게차"],["32","74. 춤추는새2"],["33","81. 인력거"],["34","91. 뻐꾸기"],["35","98. 외발자전거"],["36","스크래치 8 - 연산 및 소통하기"],["37","92. 증기기관차"],["38","99. 헤엄치는 물고기"],["39","8. 사랑은 열린문"],["40","20. 굴착기"],["41","30. 거북선"],["42","스크래치 9 - 타자 연습 게임(다수 데이터 처리)"]]}];
@@ -60,11 +60,6 @@ const lessonPhotos = {
 
 const carousel = '110. 회전목마2';
 const car = '131. 자동차';
-const clips = [
-  ['완성 모습', '회전목마가 움직이는 모습을 보고, 어느 부분을 움직이면 돌아갈지 이야기해 봐.'],
-  ['작동 관찰', '구동부를 천천히 움직이며 움직임이 목마까지 어떻게 전달되는지 찾아봐.'],
-  ['개조 미션', '손님 한 명을 더 태울 자리를 만들고, 다른 부품에 걸리지 않고 한 바퀴 도는지 시험해 봐.']
-];
 const app = document.querySelector('#app');
 const carouselVideos = [
   { id: 'HpggDruyGWI', short: false },
@@ -134,14 +129,6 @@ function renderVideos(lessonName, videos) {
 
 }
 
-function renderCarouselActivities() {
-  const activities = element('section', '', app, 'panel');
-  element('h2', '실습', activities);
-  const steps = element('ol', '', activities);
-  clips.forEach(([, prompt]) => element('li', prompt, steps));
-}
-
-
 function displayLessonName(title) {
   let name = title;
   if (name.startsWith('(')) name = name.slice(1);
@@ -203,15 +190,14 @@ function render() {
   }
 
   const [number, title] = track.lessons[position];
-  link('← BQP 수업 목록', '#/' + trackIndex, app, 'crumb');
+  link('← BQP 영상 목록', '#/' + trackIndex, app, 'crumb');
   element('p', track.name + ' · ' + number + '차시', app, 'number');
   element('h1', lessonCatalog.has(displayLessonName(title)) ? displayLessonName(title) : title);
   renderLessonPhoto(title, app);
   renderLessonMeta(title, app, true);
   const videos = lessonVideos.get(title);
   if (videos) renderVideos(displayLessonName(title), videos);
-  else element('p', '이 수업의 영상과 활동 자료는 준비 중이에요.', app, 'panel');
-  if (title === carousel) renderCarouselActivities();
+  else element('p', '이 수업의 영상은 아직 준비 중이에요.', app, 'panel');
 
   const nav = element('nav', '', app, 'nav');
   nav.setAttribute('aria-label', '수업 이동');
