@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132f39">
+<meta name="description" content="LEGO SPIKE Prime(SPP) 수업 진도표와 수업 영상 목록. 1~96차시 및 보강 수업을 확인하세요.">
+<title>SPP 수업 영상 | TECH CLASSROOM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#172836;font:1rem/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{background:#132f39;color:#fff;padding:1rem max(1rem,calc((100% - 54rem)/2))}
+.header-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.header-home{color:white;text-decoration:none;font-weight:750}
+.course-switch{display:flex;flex-wrap:wrap;gap:.45rem}
+.course-switch a{display:inline-flex;align-items:center;text-decoration:none;padding:.42rem .8rem;border-radius:10px;border:1px solid #ffffff57;color:#e7f2f6;font-size:.86rem;font-weight:700}
+.course-switch a[aria-current="page"]{background:#d8faf0;color:#104c3b;border-color:#d8faf0}
+.course-switch a:hover{border-color:white}
+main{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.2;margin:0 0 .7rem}h2{font-size:1.25rem;margin:.2rem 0}
+p{margin:.3rem 0 .85rem}
+.lead{color:#516875;max-width:42rem;margin-bottom:1.4rem}
+.tracks,.lessons{display:grid;gap:.65rem}.tracks{grid-template-columns:repeat(3,minmax(0,1fr));margin:1.1rem 0 1.5rem}
+.lessons{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.tracks a,.lessons a,.panel,.nav a{border:1px solid #cbd7dd;border-radius:14px;background:white;padding:1rem;color:inherit;text-decoration:none}
+.tracks a[aria-current="page"]{background:#176052;color:white;border-color:#176052}
+.tracks a:hover,.lessons a:hover,.nav a:hover{border-color:#176052}
+.lessons a{display:flex;flex-direction:column;gap:.2rem;min-height:8.5rem;transition:border-color .15s ease,transform .15s ease}
+.lessons a:hover{transform:translateY(-1px)}
+.number{display:block;color:#486570;font-size:.86rem}
+.lessons a strong{font-size:1.05rem;line-height:1.38}
+.lesson-status{display:block;font-size:.82rem;font-weight:700;color:#a05a0d}
+.lesson-unnamed .lesson-status{color:#8a6470}
+.unit{display:block;margin-top:auto;padding-top:.6rem;color:#42616d;font-size:.84rem}
+.unit-detail{font-weight:600}
+.crumb{display:inline-block;color:#176052;margin-bottom:1.15rem}
+.panel{margin:1rem 0}
+.nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.nav a:last-child:not(:first-child){background:#176052;border-color:#176052;color:white}
+.search-field{width:100%;max-width:27rem;padding:.75rem .85rem;border:1px solid #b4c8d0;border-radius:10px;background:#fff;font:inherit}
+.count{margin:.65rem 0 1rem;color:#55707e;font-size:.88rem}
+.empty{padding:1.3rem;border:1px dashed #b8c9d0;border-radius:12px;background:white;color:#5d7080}
+a:focus-visible,input:focus-visible{outline:3px solid #be5708;outline-offset:3px}
+@media(max-width:580px){.tracks{grid-template-columns:1fr}.course-switch{width:100%}.course-switch a{flex:1;justify-content:center}.header-bar{gap:.7rem}main{padding-top:1.4rem}}
+</style>
+</head>
+<body>
+<header><div class="header-bar">
+<a href="../" class="header-home">TECH CLASSROOM · 수업 영상</a>
+<nav class="course-switch" aria-label="과정 선택">
+<a href="../">BQP · BricQ Prime</a>
+<a href="./" aria-current="page">SPP · SPIKE Prime</a>
+</nav>
+</div></header>
+<main id="app"></main>
+<script>
+"use strict";
+const tracks=[{"name":"1~48차시","caption":"SPIKE Prime · 1~48차시","lessons":[{"number":"1","title":"부품 정리 및 센서 동작시키기 / 메뚜기","unit":"시작하기","named":true},{"number":"2","title":"","unit":"시작하기","named":false},{"number":"3","title":"코뿔소","unit":"시작하기","named":true},{"number":"4","title":"","unit":"시작하기","named":false},{"number":"5","title":"윗몸 일으키기","unit":"피트니스 가젯","named":true},{"number":"6","title":"브레이크 댄서","unit":"피트니스 가젯","named":true},{"number":"7","title":"푸시업","unit":"피트니스 가젯","named":true},{"number":"8","title":"달리는 브리키","unit":"피트니스 가젯","named":true},{"number":"9","title":"","unit":"피트니스 가젯","named":false},{"number":"10","title":"던지기 봇","unit":"게임 크리에이터","named":true},{"number":"11","title":"미로 게임","unit":"게임 크리에이터","named":true},{"number":"12","title":"","unit":"게임 크리에이터","named":false},{"number":"13","title":"목표물 맞추기","unit":"게임 크리에이터","named":true},{"number":"14","title":"회전 휠","unit":"게임 크리에이터","named":true},{"number":"15","title":"","unit":"게임 크리에이터","named":false},{"number":"16","title":"하트비트 박사 만나기","unit":"스마트 병원","named":true},{"number":"17","title":"휠체어","unit":"스마트 병원","named":true},{"number":"18","title":"","unit":"스마트 병원","named":false},{"number":"19","title":"나노봇 작동하기","unit":"스마트 병원","named":true},{"number":"20","title":"","unit":"스마트 병원","named":false},{"number":"21","title":"브리키 스캔","unit":"스마트 병원","named":true},{"number":"22","title":"","unit":"스마트 병원","named":false},{"number":"23","title":"원격 수술","unit":"스마트 병원","named":true},{"number":"24","title":"","unit":"스마트 병원","named":false},{"number":"25","title":"수하물 저울","unit":"공항 제어","named":true},{"number":"26","title":"기상 캐스터","unit":"공항 제어","named":true},{"number":"27","title":"","unit":"공항 제어","named":false},{"number":"28","title":"수하물 분류","unit":"공항 제어","named":true},{"number":"29","title":"","unit":"공항 제어","named":false},{"number":"30","title":"여권 심사대","unit":"공항 제어","named":true},{"number":"31","title":"","unit":"공항 제어","named":false},{"number":"32","title":"비행 시뮬레이터","unit":"공항 제어","named":true},{"number":"33","title":"","unit":"공항 제어","named":false},{"number":"34","title":"라인 트레이싱","unit":"드라이빙 베이스","named":true},{"number":"35","title":"물체 다루기","unit":"드라이빙 베이스","named":true},{"number":"36","title":"로봇 씨름","unit":"드라이빙 베이스","named":true},{"number":"37","title":"FLL 미션","unit":"챌린지","named":true},{"number":"38","title":"","unit":"챌린지","named":false},{"number":"39","title":"","unit":"챌린지","named":false},{"number":"40","title":"","unit":"챌린지","named":false},{"number":"41","title":"기타","unit":"사운드 스튜디오","named":true},{"number":"42","title":"","unit":"사운드 스튜디오","named":false},{"number":"43","title":"바이올린","unit":"사운드 스튜디오","named":true},{"number":"44","title":"","unit":"사운드 스튜디오","named":false},{"number":"45","title":"음악 작곡가","unit":"사운드 스튜디오","named":true},{"number":"46","title":"","unit":"사운드 스튜디오","named":false},{"number":"47","title":"키 작동식 도어","unit":"상점","named":true},{"number":"48","title":"","unit":"상점","named":false}]},{"name":"49~96차시","caption":"SPIKE Prime · 49~96차시","lessons":[{"number":"49","title":"배송 서비스","unit":"상점","named":true},{"number":"50","title":"","unit":"상점","named":false},{"number":"51","title":"자동 판매기","unit":"상점","named":true},{"number":"52","title":"","unit":"상점","named":false},{"number":"53","title":"스마트 레스토랑","unit":"상점","named":true},{"number":"54","title":"","unit":"상점","named":false},{"number":"55","title":"*안전 금고","unit":"상점","named":true},{"number":"56","title":"","unit":"상점","named":false},{"number":"57","title":"공장 출입구","unit":"스마트 팩토리","named":true},{"number":"58","title":"","unit":"스마트 팩토리","named":false},{"number":"59","title":"컬러체커","unit":"스마트 팩토리","named":true},{"number":"60","title":"","unit":"스마트 팩토리","named":false},{"number":"61","title":"스마트 로봇 정렬","unit":"스마트 팩토리","named":true},{"number":"62","title":"","unit":"스마트 팩토리","named":false},{"number":"63","title":"로봇 팔","unit":"스마트 팩토리","named":true},{"number":"64","title":"","unit":"스마트 팩토리","named":false},{"number":"65","title":"CNC머신","unit":"스마트 팩토리","named":true},{"number":"66","title":"","unit":"스마트 팩토리","named":false},{"number":"67","title":"타인을 위한 디자인 (사이트)","unit":"앱 > 인벤션 스쿼드","named":true},{"number":"68","title":"","unit":"앱 > 인벤션 스쿼드","named":false},{"number":"69","title":"적응형 속도제어","unit":"스마트 차량","named":true},{"number":"70","title":"","unit":"스마트 차량","named":false},{"number":"71","title":"크루즈 제어","unit":"스마트 차량","named":true},{"number":"72","title":"","unit":"스마트 차량","named":false},{"number":"73","title":"모터 Brickey","unit":"스마트 차량","named":true},{"number":"74","title":"","unit":"스마트 차량","named":false},{"number":"75","title":"스케이터 Brickey","unit":"스마트 차량","named":true},{"number":"76","title":"","unit":"스마트 차량","named":false},{"number":"77","title":"개인용 트랜스포터","unit":"스마트 차량","named":true},{"number":"78","title":"","unit":"스마트 차량","named":false},{"number":"79","title":"허리 돌리기","unit":"추가 조립도 차시","named":true},{"number":"80","title":"로잉머신","unit":"추가 조립도 차시","named":true},{"number":"81","title":"농구","unit":"추가 조립도 차시","named":true},{"number":"82","title":"","unit":"추가 조립도 차시","named":false},{"number":"83","title":"복싱","unit":"추가 조립도 차시","named":true},{"number":"84","title":"","unit":"추가 조립도 차시","named":false},{"number":"85","title":"승마","unit":"추가 조립도 차시","named":true},{"number":"86","title":"","unit":"추가 조립도 차시","named":false},{"number":"87","title":"전투로봇","unit":"추가 조립도 차시","named":true},{"number":"88","title":"","unit":"추가 조립도 차시","named":false},{"number":"89","title":"로봇 예술가","unit":"추가 조립도 차시","named":true},{"number":"90","title":"","unit":"추가 조립도 차시","named":false},{"number":"91","title":"목표를 향해 (컬링)","unit":"앱 > 트래이닝 트래커","named":true},{"number":"92","title":"","unit":"앱 > 트래이닝 트래커","named":false},{"number":"93","title":"오르막길","unit":"앱 > 트래이닝 트래커","named":true},{"number":"94","title":"","unit":"앱 > 트래이닝 트래커","named":false},{"number":"95","title":"두뇌 게임","unit":"앱 > 라이프핵","named":true},{"number":"96","title":"","unit":"앱 > 라이프핵","named":false}]},{"name":"보강 수업","caption":"SPIKE Prime · 보강 수업","lessons":[{"number":"0","title":"골!","unit":"앱>보충수업","named":true,"bonus":true},{"number":"1","title":"이 모델은 무엇일까요?","unit":"앱>보충수업","named":true,"bonus":true},{"number":"2","title":"신나는 점프","unit":"피트니스 가젯","named":true,"bonus":true},{"number":"3","title":"컬러게임","unit":"게임크리에이터","named":true,"bonus":true},{"number":"4","title":"피아노","unit":"사운드 스튜디오","named":true,"bonus":true},{"number":"5","title":"DJ 사운드메이커","unit":"사운드 스튜디오","named":true,"bonus":true}]}];
+const app=document.querySelector("#app");
+function element(tag,content,parent=app,className=""){
+ const node=document.createElement(tag);node.textContent=content;
+ if(className)node.className=className;parent.append(node);return node;
+}
+function link(label,target,parent,className=""){
+ const node=element("a",label,parent,className);node.href=target;return node;
+}
+function lessonUrl(trackIndex,number){return "#/"+trackIndex+"/"+encodeURIComponent(number);}
+function route(){
+ const [,section,lesson]=location.hash.split("/");
+ const candidate=Number(section);
+ const trackIndex=Number.isInteger(candidate)&&candidate>=0&&candidate<tracks.length?candidate:0;
+ return {trackIndex,lessonKey:lesson?decodeURIComponent(lesson):null};
+}
+function displayName(lesson){return lesson.title||"수업명 미기재";}
+function unitLabel(lesson){return lesson.unit||"단원 미기재";}
+function heading(lesson){return lesson.bonus?"보강 "+lesson.number+" · "+displayName(lesson):displayName(lesson);}
+function renderCards(list,lessons,trackIndex){
+ list.replaceChildren();
+ if(!lessons.length){element("p","검색 결과가 없습니다.",list,"empty");return;}
+ for(const l of lessons){
+  const named=l.named;
+  const item=link("",lessonUrl(trackIndex,l.number),list,named?"lesson-pending":"lesson-unnamed");
+  element("span",named?"영상 준비 중":"수업명 확인 필요",item,"lesson-status");
+  element("span",l.bonus?"보강 "+l.number:l.number+"차시",item,"number");
+  element("strong",displayName(l),item);
+  element("span",unitLabel(l),item,"unit");
+ }
+}
+function render(){
+ const {trackIndex,lessonKey}=route(),track=tracks[trackIndex];
+ const position=track.lessons.findIndex(l=>l.number===lessonKey);
+ app.replaceChildren();
+ if(position<0){
+  element("h1","SPIKE Prime · SPP");
+  element("p","진도표에 기재된 정규 96차시와 보강 수업 6개를 구분해 볼 수 있습니다. 수업 영상은 등록된 차시부터 표시됩니다.",app,"lead");
+  const tabs=element("nav","",app,"tracks");tabs.setAttribute("aria-label","SPP 진도표 선택");
+  tracks.forEach((t,i)=>{const a=link(t.name+" · "+t.lessons.length+"개", "#/"+i,tabs);if(i===trackIndex)a.setAttribute("aria-current","page");});
+  const search=element("input","",app,"search-field");
+  search.type="search";search.setAttribute("aria-label","SPP 수업 검색");
+  search.placeholder="수업명 또는 단원 검색";
+  const count=element("p","",app,"count");
+  const list=element("section","",app,"lessons");list.setAttribute("aria-label","SPP 차시 목록");
+  const show=()=>{
+   const q=search.value.trim().toLocaleLowerCase("ko-KR");
+   const filtered=track.lessons.filter(l=>(l.title+" "+l.unit+" "+l.number).toLocaleLowerCase("ko-KR").includes(q));
+   count.textContent="표시 중 "+filtered.length+" / "+track.lessons.length+"개";
+   renderCards(list,filtered,trackIndex);
+  };
+  search.addEventListener("input",show);show();
+  return;
+ }
+ const lesson=track.lessons[position];
+ link("← SPP 차시 목록","#/"+trackIndex,app,"crumb");
+ element("p",lesson.bonus?"보강 "+lesson.number:lesson.number+"차시",app,"number");
+ element("h1",heading(lesson));
+ element("p",unitLabel(lesson),app,"unit-detail");
+ const panel=element("section","",app,"panel");
+ element("h2",lesson.named?"수업 영상 준비 중":"진도표 수업명 확인 필요",panel);
+ element("p",lesson.named?"해당 수업의 영상은 아직 등록되지 않았습니다.":"원본 진도표에 이 차시의 수업명이 기재되어 있지 않습니다. 다른 수업명으로 임의 대체하지 않았습니다.",panel);
+ const nav=element("nav","",app,"nav");nav.setAttribute("aria-label","차시 이동");
+ const prev=track.lessons[position-1],next=track.lessons[position+1];
+ if(prev)link("← 이전 · "+displayName(prev),lessonUrl(trackIndex,prev.number),nav);
+ if(next)link("다음 · "+displayName(next)+" →",lessonUrl(trackIndex,next.number),nav);
+ else link("목록으로 돌아가기","#/"+trackIndex,nav);
+}
+window.addEventListener("hashchange",()=>{
+ render();window.scrollTo(0,0);
+ const h=app.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
+});
+render();
+</script>
+</body></html>
