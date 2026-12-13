@@ -175,6 +175,23 @@ function renderLessonPhoto(title, parent) {
   parent.append(picture);
 }
 
+const scratchExamples = new Map([
+  ['스크래치 1 - X,Y 좌표', ['1395574905', '1395658573']]
+]);
+
+function renderScratchExamples(projects) {
+  const panel = element('section', '', app, 'panel');
+  element('h2', '스크래치 예제', panel);
+  const list = element('ol', '', panel);
+  projects.forEach((id, index) => {
+    const item = element('li', '', list);
+    const example = link('스크래치 예제 ' + (index + 1) + ' 열기 ↗',
+      'https://scratch.mit.edu/projects/' + id + '/', item, 'youtube-link');
+    example.target = '_blank';
+    example.rel = 'noopener noreferrer';
+  });
+}
+
 function render() {
   const [, trackKey, lessonKey] = location.hash.split('/');
   const trackIndex = trackKey === '1' ? 1 : 0;
@@ -193,7 +210,7 @@ function render() {
     link('회전목마 수업 열기 →', lessonUrl(trackIndex, featured[0]), app, 'featured');
     const list = element('div', '', app, 'lessons');
     track.lessons.forEach(([number, title]) => {
-      const ready = lessonVideos.has(title);
+      const ready = lessonVideos.has(title) || scratchExamples.has(title);
       const item = link('', lessonUrl(trackIndex, number), list, ready ? 'lesson-ready' : 'lesson-pending');
       element('span', ready ? '준비 완료' : '준비 중', item, 'lesson-status');
       renderLessonPhoto(title, item);
@@ -211,8 +228,10 @@ function render() {
   renderLessonPhoto(title, app);
   renderLessonMeta(title, app, true);
   const videos = lessonVideos.get(title);
+  const examples = scratchExamples.get(title);
   if (videos) renderVideos(displayLessonName(title), videos);
-  else element('p', '이 수업의 영상은 아직 준비 중이에요.', app, 'panel');
+  if (examples) renderScratchExamples(examples);
+  if (!videos && !examples) element('p', '이 수업의 영상은 아직 준비 중이에요.', app, 'panel');
 
   const nav = element('nav', '', app, 'nav');
   nav.setAttribute('aria-label', '수업 이동');
