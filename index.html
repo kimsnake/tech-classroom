@@ -217,8 +217,6 @@ function render() {
       const tab = link(name + ' 순서', '#/' + index, selector);
       if (index === trackIndex) tab.setAttribute('aria-current', 'page');
     });
-    const featured = track.lessons.find(([, title]) => title === carousel);
-    link('회전목마 수업 열기 →', lessonUrl(trackIndex, featured[0]), app, 'featured');
     const list = element('div', '', app, 'lessons');
     track.lessons.forEach(([number, title]) => {
       const ready = lessonVideos.has(title) || scratchExamples.has(title);
