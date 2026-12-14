@@ -31,6 +31,10 @@
 
   function applyAuth() {
     document.documentElement.classList.toggle('tc-authenticated', signedIn);
+    const courseTitle = COURSE === 'spp' ? 'SPP 수업 영상 | TECH CLASSROOM' : 'BQP 수업 영상 | TECH CLASSROOM';
+    document.title = signedIn ? courseTitle : 'TECH CLASSROOM';
+    const brand = document.querySelector('.header-home');
+    if (brand) brand.textContent = signedIn ? 'TECH CLASSROOM · 수업 영상' : 'TECH CLASSROOM';
   }
   applyAuth();
 
@@ -62,7 +66,7 @@
     const title = document.createElement('h1');
     title.textContent = 'TECH CLASSROOM';
     const intro = document.createElement('p');
-    intro.textContent = '수업 영상을 보려면 로그인해 주세요.';
+    intro.textContent = '아이디와 비밀번호를 입력해 주세요.';
     const form = document.createElement('form');
 
     function addField(labelText, id, type, autocomplete) {
