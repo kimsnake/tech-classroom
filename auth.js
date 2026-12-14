@@ -3,7 +3,9 @@
   'use strict';
   const USERNAME = 'tech';
   const PASSWORD_SHA256 = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
-  const SESSION_KEY = 'tech-classroom-login-v1';
+  // BQP and SPP require separate sign-ins, even on the same browser tab.
+  const COURSE = /\/spp(?:\/|$)/.test(location.pathname) ? 'spp' : 'bqp';
+  const SESSION_KEY = 'tech-classroom-login-v2-' + COURSE;
   let signedIn = false;
   try { signedIn = sessionStorage.getItem(SESSION_KEY) === 'yes'; } catch (_) {}
 
