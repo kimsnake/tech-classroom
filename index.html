@@ -6,6 +6,12 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172836;font:1rem/1.6 system-ui,sans-serif}header{background:#132f39;color:#fff;padding:1.2rem max(1.25rem,calc((100% - 54rem)/2))}header a{color:inherit;text-decoration:none;font-weight:700}main{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.2;margin:0 0 1rem}h2{font-size:1.25rem;margin:.2rem 0}.tracks,.lessons{display:grid;gap:.65rem}.tracks{grid-template-columns:repeat(2,1fr);margin-bottom:1.4rem}.lessons{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}a,button,input{font:inherit}a:focus-visible,input:focus-visible{outline:3px solid #be5708;outline-offset:3px}.tracks a,.lessons a,.panel,.nav a{border:1px solid #cbd7dd;border-radius:14px;background:white;padding:1rem;color:inherit;text-decoration:none}.tracks a[aria-current]{background:#176052;color:white;border-color:#176052}.nav a:hover{border-color:#176052}.number{display:block;color:#486570;font-size:.85rem}.panel{margin:.8rem 0}.nav{margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap}.nav a:last-child:not(:first-child){background:#176052;color:white;border-color:#176052}video{display:block;width:100%;max-height:55vh;background:#132f39;border-radius:10px;margin-top:1rem}input{max-width:100%}.crumb{display:inline-block;margin-bottom:1.15rem;color:#176052}.featured{display:inline-block;color:#176052;font-weight:700;margin-bottom:1rem}p{margin:.35rem 0 .7rem}
 .clip{display:block;width:100%;max-width:42rem;aspect-ratio:16/9;border:0;border-radius:10px;background:#132f39;margin:1rem auto}.clip.short{max-width:20rem;aspect-ratio:9/16}.youtube-link{color:#176052}
+.reference-panel{border-color:#bfd9d7;background:#f6fffd}
+.reference-panel h2{color:#155f55;margin-bottom:.5rem}
+.reference-panel p{color:#486570;line-height:1.6}
+.reference-link{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;margin-top:.35rem;border-radius:11px;border:1px solid #9bcac1;background:#e8f7f2;color:#155f55;font-weight:750;text-decoration:none}
+.reference-link:hover{background:#d8f1e9}
+.reference-link:focus-visible{outline:3px solid #be5708;outline-offset:3px}
 .lesson-ready{--lesson-status:#19734b}.lesson-pending{--lesson-status:#ad323b}.lesson-status{display:block;margin-bottom:.25rem;color:var(--lesson-status);font-size:.8rem;font-weight:700}
 
 /* Lesson catalog cards: no textbook images are published. */
@@ -155,6 +161,26 @@ function renderVideos(lessonName, videos) {
 
 }
 
+// Optional supporting materials shown only for the matching lesson.
+const lessonReferences = new Map([
+  [carousel, [{
+    label: '⚙️ 베벨기어 3D · 감속·가속 시뮬레이션 열기 ↗',
+    url: 'https://kimsnake.github.io/robot-coding-lab/simulations/bevel-gear-3d/',
+    note: '베벨기어의 회전 방향 전환과 가속·감속 원리를 직접 실험해 보세요.'
+  }]]
+]);
+
+function renderLessonReferences(references) {
+  const panel = element('section', '', app, 'panel reference-panel');
+  element('h2', '참고자료', panel);
+  references.forEach(({label, url, note}) => {
+    if (note) element('p', note, panel);
+    const item = link(label, url, panel, 'reference-link');
+    item.target = '_blank';
+    item.rel = 'noopener noreferrer';
+  });
+}
+
 function displayLessonName(title) {
   let name = title;
   if (name.startsWith('(')) name = name.slice(1);
@@ -247,9 +273,11 @@ function render() {
   renderLessonMeta(title, app, true);
   const videos = lessonVideos.get(title);
   const examples = scratchExamples.get(title);
+  const references = lessonReferences.get(title);
   if (videos) renderVideos(displayLessonName(title), videos);
   if (examples) renderScratchExamples(examples);
-  if (!videos && !examples) element('p', '이 수업의 영상은 아직 준비 중이에요.', app, 'panel');
+  if (references) renderLessonReferences(references);
+  if (!videos && !examples && !references) element('p', '이 수업의 영상은 아직 준비 중이에요.', app, 'panel');
 
   const nav = element('nav', '', app, 'nav');
   nav.setAttribute('aria-label', '수업 이동');
