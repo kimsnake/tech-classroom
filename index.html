@@ -18,6 +18,7 @@
 .lessons a{display:flex;flex-direction:column;gap:.15rem;min-height:8rem;transition:border-color .15s ease,transform .15s ease}
 .lessons a:hover{border-color:#176052;transform:translateY(-1px)}
 .lesson-photo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;margin-bottom:.55rem;background:#edf2f4}
+.scratch7-photo{object-fit:contain}
 .lesson-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .8rem;margin-top:auto;padding-top:.6rem;font-size:.82rem}
 .lesson-page{color:#3c5967}
 .lesson-difficulty{color:#976000;font-weight:700;letter-spacing:.02em}
@@ -73,7 +74,8 @@ const lessonPhotos = {
   '방아찧는 토끼': 'photos/rabbit.webp',
   '자동차': 'photos/car.webp',
   '후룸라이드': 'photos/flume-ride.webp',
-  '시계': 'photos/clock.webp'
+  '시계': 'photos/clock.webp',
+  '스크래치 7 - 아날로그 시계': 'photos/scratch7-clock.webp'
 };
 
 const carousel = '110. 회전목마2';
@@ -214,9 +216,9 @@ function renderLessonPhoto(title, parent) {
   const path = lessonPhotos[name];
   if (!path) return;
   const picture = document.createElement('img');
-  picture.className = 'lesson-photo';
+  picture.className = name === '스크래치 7 - 아날로그 시계' ? 'lesson-photo scratch7-photo' : 'lesson-photo';
   picture.src = path;
-  picture.alt = name + ' 직접 촬영한 완성 작품';
+  picture.alt = name === '스크래치 7 - 아날로그 시계' ? '스크래치 아날로그 시계 프로젝트 화면' : name + ' 직접 촬영한 완성 작품';
   picture.loading = 'lazy';
   parent.append(picture);
 }
