@@ -210,6 +210,15 @@ function render(){
    a.rel="noopener noreferrer";
   });
  }
+ if(trackIndex===0 && String(lesson.number)==="36"){
+  const photo=element("section","",app,"panel");
+  element("h2","로봇 완성 사진",photo);
+  const img=document.createElement("img");
+  img.src="../photos/spp-36.webp";
+  img.alt="SPP 36차시 로봇 씨름 완성 모델";
+  img.style.cssText="display:block;max-width:100%;width:auto;height:auto;max-height:560px;margin:0 auto;border-radius:8px;";
+  photo.append(img);
+ }
  const videos=lessonVideos.get(trackIndex+":"+lesson.number);
  if(videos && videos.length){
   videos.forEach((video,index)=>{
