@@ -43,9 +43,304 @@ a:focus-visible{outline:3px solid #be5708;outline-offset:3px}
 <script src="../auth.js?v=3"></script>
 <script>
 "use strict";
-// 차시 정보는 승인된 SPE 수업 진도표를 받은 후 추가합니다.
+// SPE 교육과정 진도표 기준. 학생별 기록은 포함하지 않습니다.
 // 예: {number:"1", title:"수업명", goal:"학습 목표", activity:"수업 활동", videos:[], references:[]}
-const lessons = [];
+const lessons = [
+  {
+    "number": "1",
+    "title": "급행통로",
+    "unit": "놀라운 놀이공원",
+    "month": "3월"
+  },
+  {
+    "number": "2",
+    "title": "클래식 회전 놀이기구",
+    "unit": "놀라운 놀이공원",
+    "month": "3월"
+  },
+  {
+    "number": "3",
+    "title": "완벽한 그네",
+    "unit": "놀라운 놀이공원",
+    "month": "3월"
+  },
+  {
+    "number": "4",
+    "title": "스낵 매점",
+    "unit": "놀라운 놀이공원",
+    "month": "3월"
+  },
+  {
+    "number": "5",
+    "title": "회전하는 찻잔",
+    "unit": "놀라운 놀이공원",
+    "month": "4월"
+  },
+  {
+    "number": "6",
+    "title": "회전하는 대관람차",
+    "unit": "놀라운 놀이공원",
+    "month": "4월"
+  },
+  {
+    "number": "7",
+    "title": "가장 놀라운 놀이공원",
+    "unit": "놀라운 놀이공원",
+    "month": "4월"
+  },
+  {
+    "number": "8",
+    "title": "보트여행",
+    "unit": "위대한 모험",
+    "month": "4월"
+  },
+  {
+    "number": "9",
+    "title": "북극탐험",
+    "unit": "위대한 모험",
+    "month": "5월"
+  },
+  {
+    "number": "10",
+    "title": "동굴자동차",
+    "unit": "위대한 모험",
+    "month": "5월"
+  },
+  {
+    "number": "11",
+    "title": "동물 경보기",
+    "unit": "위대한 모험",
+    "month": "5월"
+  },
+  {
+    "number": "12",
+    "title": "해저탐사",
+    "unit": "위대한 모험",
+    "month": "5월"
+  },
+  {
+    "number": "13",
+    "title": "트리하우스 캠프",
+    "unit": "위대한 모험",
+    "month": "6월"
+  },
+  {
+    "number": "14",
+    "title": "위대한 사막모험",
+    "unit": "위대한 모험",
+    "month": "6월"
+  },
+  {
+    "number": "15",
+    "title": "미니 미니 골프",
+    "unit": "크레이지 카니발 게임",
+    "month": "6월"
+  },
+  {
+    "number": "16",
+    "title": "볼링의 재미",
+    "unit": "크레이지 카니발 게임",
+    "month": "6월"
+  },
+  {
+    "number": "17",
+    "title": "하이 스틱 하키",
+    "unit": "크레이지 카니발 게임",
+    "month": "7월"
+  },
+  {
+    "number": "18",
+    "title": "놀라운 미로",
+    "unit": "크레이지 카니발 게임",
+    "month": "7월"
+  },
+  {
+    "number": "19",
+    "title": "홀인원(가장자리 피하기)",
+    "unit": "크레이지 카니발 게임",
+    "month": "7월"
+  },
+  {
+    "number": "20",
+    "title": "주니어 핀볼",
+    "unit": "크레이지 카니발 게임",
+    "month": "7월"
+  },
+  {
+    "number": "21",
+    "title": "창의적인 축제용 게임",
+    "unit": "크레이지 카니발 게임",
+    "month": "8월"
+  },
+  {
+    "number": "22",
+    "title": "강 위의 페리선",
+    "unit": "행복한 여행자",
+    "month": "8월"
+  },
+  {
+    "number": "23",
+    "title": "택시! 택시!",
+    "unit": "행복한 여행자",
+    "month": "8월"
+  },
+  {
+    "number": "24",
+    "title": "공중 정지 비행 헬리콥터",
+    "unit": "행복한 여행자",
+    "month": "8월"
+  },
+  {
+    "number": "25",
+    "title": "늪지 보트",
+    "unit": "행복한 여행자",
+    "month": "9월"
+  },
+  {
+    "number": "26",
+    "title": "케이블카",
+    "unit": "행복한 여행자",
+    "month": "9월"
+  },
+  {
+    "number": "27",
+    "title": "커다란 버스",
+    "unit": "행복한 여행자",
+    "month": "9월"
+  },
+  {
+    "number": "28",
+    "title": "무얼 타고 갈까?",
+    "unit": "행복한 여행자",
+    "month": "9월"
+  },
+  {
+    "number": "29",
+    "title": "굿모닝 기계",
+    "unit": "기발한 창작품",
+    "month": "10월"
+  },
+  {
+    "number": "30",
+    "title": "작지만 야무진 도우미",
+    "unit": "기발한 창작품",
+    "month": "10월"
+  },
+  {
+    "number": "31",
+    "title": "하이테크 놀이터",
+    "unit": "기발한 창작품",
+    "month": "10월"
+  },
+  {
+    "number": "32",
+    "title": "쓰레기 괴물기계",
+    "unit": "기발한 창작품",
+    "month": "10월"
+  },
+  {
+    "number": "33",
+    "title": "승리의 득점",
+    "unit": "기발한 창작품",
+    "month": "11월"
+  },
+  {
+    "number": "34",
+    "title": "문학작품 무작위 추출기",
+    "unit": "기발한 창작품",
+    "month": "11월"
+  },
+  {
+    "number": "35",
+    "title": "창작모형",
+    "unit": "기발한 창작품",
+    "month": "11월"
+  },
+  {
+    "number": "36",
+    "title": "빙글빙글 신나는 놀이기구",
+    "unit": "1. 민주시민",
+    "month": "11월"
+  },
+  {
+    "number": "37",
+    "title": "위아래로 움직이는 멋진 무대",
+    "unit": "1. 민주시민 (함께하는 사회)",
+    "month": "12월"
+  },
+  {
+    "number": "38",
+    "title": "사막을 걷는 로봇",
+    "unit": "1. 민주시민 (함께하는 사회)",
+    "month": "12월"
+  },
+  {
+    "number": "39",
+    "title": "스마트 자동차",
+    "unit": "2. 심미적감성",
+    "month": "12월"
+  },
+  {
+    "number": "40",
+    "title": "알록달록, 예쁜 집을 만들기",
+    "unit": "2. 심미적감성 (살고싶은 동네)",
+    "month": "12월"
+  },
+  {
+    "number": "41",
+    "title": "이동식 기중기(크레인)",
+    "unit": "2. 심미적감성 (살고싶은 동네)",
+    "month": "1월"
+  },
+  {
+    "number": "42",
+    "title": "북극곰의 집 지키기",
+    "unit": "2. 심미적감성 (살고싶은 동네)",
+    "month": "1월"
+  },
+  {
+    "number": "43",
+    "title": "무게에 상관없이 움직이는 시소",
+    "unit": "3. 창의적 사고, 인공지능",
+    "month": "1월"
+  },
+  {
+    "number": "44",
+    "title": "야생동물 구조",
+    "unit": "3. 창의적 사고, 인공지능",
+    "month": "1월"
+  },
+  {
+    "number": "45",
+    "title": "의사소통 하는 로봇",
+    "unit": "3. 창의적 사고, 인공지능",
+    "month": "2월"
+  },
+  {
+    "number": "46",
+    "title": "쓰러지지 않는 나무",
+    "unit": "3. 창의적 사고, 인공지능",
+    "month": "2월"
+  },
+  {
+    "number": "47",
+    "title": "높이 조절 가로등",
+    "unit": "4. 환경, 에너지",
+    "month": "2월"
+  },
+  {
+    "number": "48",
+    "title": "택배 분류 시스템",
+    "unit": "4. 환경, 에너지",
+    "month": "2월"
+  },
+  {
+    "number": "extra",
+    "title": "우주 쓰레기",
+    "unit": "보강차시",
+    "month": ""
+  }
+];
 const app = document.querySelector("#app");
 function node(tag,text,parent=app,className=""){
   const el=document.createElement(tag);
@@ -65,7 +360,7 @@ function render(){
   const lesson=lessons.find(x=>x.number===key);
   if(!lesson){
     node("h1","스파이크 에센셜");
-    node("p","SPE · LEGO Education SPIKE Essential",app,"lead");
+    node("p","SPE · LEGO Education SPIKE Essential · 48차시 + 보강",app,"lead");
     if(!lessons.length){
       const panel=node("section","",app,"panel");
       node("h2","수업 자료 준비 중",panel);
@@ -75,14 +370,15 @@ function render(){
       lessons.forEach(x=>{
         const card=link("","#/"+encodeURIComponent(x.number),grid,"lesson");
         node("span",x.videos?.length||x.references?.length?"준비 완료":"준비 중",card,"status");
-        node("span",x.number+"차시",card,"number");
+        node("span",x.number==="extra"?"보강차시":x.number+"차시",card,"number");
         node("strong",x.title,card);
+        node("span",x.unit,card,"number");
       });
     }
     return;
   }
   link("← SPE 수업 목록","#/",app,"crumb");
-  node("p",lesson.number+"차시",app,"number");
+  node("p",(lesson.number==="extra"?"보강차시":lesson.number+"차시")+" · "+lesson.unit,app,"number");
   node("h1",lesson.title);
   [["학습 목표",lesson.goal],["수업 활동",lesson.activity]].forEach(([heading,body])=>{
     if(!body)return;
