@@ -242,6 +242,18 @@ function render(){
   element("h2","수업 영상 준비 중",panel);
   element("p","해당 수업의 영상은 아직 등록되지 않았습니다.",panel);
  }
+ if(trackIndex===0 && String(lesson.number)==="36"){
+  const section=element("section","",app,"panel");
+  element("h2","참고사항",section);
+  ["../photos/spp-36-guide.webp","../photos/spp-36-rules-1.webp","../photos/spp-36-rules-2.webp"].forEach((src,index)=>{
+   const img=document.createElement("img");
+   img.src=src;
+   img.alt=["베이스 로봇 제작 가이드","로봇 씨름 경기 규격 및 배치","로봇 씨름 경기 진행 및 승패"][index];
+   img.loading="lazy";
+   img.style.cssText="display:block;width:100%;height:auto;margin:12px auto;border-radius:8px;";
+   section.append(img);
+  });
+ }
  const nav=element("nav","",app,"nav");nav.setAttribute("aria-label","차시 이동");
  const prev=track.lessons[position-1],next=track.lessons[position+1];
  if(prev)link("← 이전 · "+displayName(prev),lessonUrl(trackIndex,prev.number),nav);
